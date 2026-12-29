@@ -1,0 +1,482 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Lucky Fashion — Contemporary Clothing & Heritage Craft</title>
+  <meta name="description" content="Lucky Fashion offers curated menswear, contemporary womenswear, artisanal ethnic ensembles, and everyday essentials crafted from breathable natural fabrics." />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%231c1917'/%3E%3Ctext x='16' y='22' font-family='Georgia,serif' font-size='16' fill='%23f7f4ee' text-anchor='middle'%3EL%3C/text%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Slim Editorial Announcement Ribbon -->
+  <div class="announcement-bar" role="region" aria-label="Store announcements">
+    <p>Festive Edit 2026 &nbsp;&middot;&nbsp; Free delivery over ₹2,999 &nbsp;&middot;&nbsp; Free alterations</p>
+  </div>
+
+  <!-- Primary Sticky Navigation -->
+  <header class="site-header" id="siteHeader">
+    <div class="container header-inner">
+      <button class="icon-btn mobile-menu-toggle" id="mobileMenuBtn" aria-label="Open navigation menu" aria-expanded="false">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round">
+          <line x1="3" y1="7" x2="21" y2="7"></line>
+          <line x1="3" y1="12" x2="21" y2="12"></line>
+          <line x1="3" y1="17" x2="21" y2="17"></line>
+        </svg>
+      </button>
+
+      <a href="#top" class="brand-wordmark" aria-label="Lucky Fashion Home">
+        <span class="brand-main">LUCKY FASHION</span>
+        <span class="brand-sub">ATELIER &amp; STORE</span>
+      </a>
+
+      <nav class="primary-nav" aria-label="Main navigation">
+        <a href="#collection" data-nav-filter="all">New In</a>
+        <a href="#collection" data-nav-filter="men">Men</a>
+        <a href="#collection" data-nav-filter="women">Women</a>
+        <a href="#collection" data-nav-filter="ethnic">Ethnic</a>
+        <a href="#lookbook">Lookbook</a>
+        <a href="#story">Our Story</a>
+        <a href="#visit">Visit</a>
+      </nav>
+
+      <div class="header-actions">
+        <button class="icon-btn" id="searchToggleBtn" aria-label="Search collection" aria-expanded="false">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="11" cy="11" r="7"></circle>
+            <line x1="20" y1="20" x2="16.2" y2="16.2"></line>
+          </svg>
+        </button>
+
+        <button class="icon-btn action-with-count" id="wishlistNavBtn" aria-label="Saved wishlist items">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 20.4s-7.5-4.8-9.3-9.3C1.4 7.8 3.6 4.5 7 4.5c2 0 3.5 1.1 5 2.8 1.5-1.7 3-2.8 5-2.8 3.4 0 5.6 3.3 4.3 6.6-1.8 4.5-9.3 9.3-9.3 9.3z"></path>
+          </svg>
+          <span class="count-badge" id="wishlistCount">0</span>
+        </button>
+
+        <button class="icon-btn action-with-count" id="bagNavBtn" aria-label="Open shopping bag">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M6 8h12l1 12H5L6 8z"></path>
+            <path d="M9 8V6a3 3 0 0 1 6 0v2"></path>
+          </svg>
+          <span class="count-badge" id="bagCount">0</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Expandable Search Bar -->
+    <div class="search-panel" id="searchPanel" hidden>
+      <div class="container search-panel-inner">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+          <circle cx="11" cy="11" r="7"></circle>
+          <line x1="20" y1="20" x2="16.2" y2="16.2"></line>
+        </svg>
+        <input type="search" id="searchInput" placeholder="Search linen shirts, sarees, blazers, kurtas..." aria-label="Search garments" />
+        <button class="text-link-btn" id="searchClearBtn" type="button">Close</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile Navigation Drawer -->
+  <div class="mobile-nav-backdrop" id="mobileNavBackdrop" hidden></div>
+  <aside class="mobile-nav-drawer" id="mobileNavDrawer" aria-label="Mobile menu" hidden>
+    <div class="drawer-header">
+      <span class="brand-main">LUCKY FASHION</span>
+      <button class="icon-btn" id="mobileMenuCloseBtn" aria-label="Close menu">&times;</button>
+    </div>
+    <nav class="mobile-nav-links">
+      <a href="#collection" data-nav-filter="all">New Arrivals</a>
+      <a href="#collection" data-nav-filter="men">Men's Tailoring</a>
+      <a href="#collection" data-nav-filter="women">Women's Contemporary</a>
+      <a href="#collection" data-nav-filter="ethnic">Festive &amp; Ethnic</a>
+      <a href="#collection" data-nav-filter="essentials">Everyday Essentials</a>
+      <a href="#lookbook">Editorial Lookbook</a>
+      <a href="#story">Our Philosophy</a>
+      <a href="#visit">Visit the Boutique</a>
+    </nav>
+    <div class="mobile-nav-footer">
+      <p>Mon &ndash; Sun &middot; 10:30 AM &ndash; 9:00 PM</p>
+      <p>In-store styling &amp; complimentary alterations</p>
+    </div>
+  </aside>
+
+  <main id="top">
+    <!-- Hero Campaign Section -->
+    <section class="hero" aria-label="Featured seasonal campaign">
+      <img src="assets/hero_editorial.jpg" alt="Couple wearing Lucky Fashion oatmeal linen blazer and terracotta silk dress in a sunlit sandstone courtyard" class="hero-media" />
+      <div class="hero-scrim" aria-hidden="true"></div>
+      <div class="container hero-content">
+        <p class="eyebrow eyebrow-light">AUTUMN / FESTIVE EDIT &middot; 2026</p>
+        <h1 class="hero-title">Timeless silhouettes,<br />crafted for every occasion.</h1>
+        <p class="hero-subtitle">Curated menswear, fluid womenswear, and understated ethnic wear tailored in natural fabrics at Lucky Fashion.</p>
+        <div class="hero-actions">
+          <a href="#collection" class="btn btn-light">Explore Collection</a>
+          <a href="#lookbook" class="btn btn-ghost-light">View Lookbook</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Curated Departments / Categories -->
+    <section class="section" id="departments" aria-labelledby="departmentsTitle">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">DEPARTMENTS</p>
+            <h2 class="section-title" id="departmentsTitle">Shop by Wardrobe</h2>
+          </div>
+          <a href="#collection" class="text-arrow-link" data-nav-filter="all">View all pieces <span aria-hidden="true">&rarr;</span></a>
+        </div>
+
+        <div class="category-grid">
+          <button class="category-card" type="button" data-category-jump="men">
+            <div class="aspect-portrait media-frame">
+              <img src="assets/cat_men.jpg" alt="Men's tailoring collection featuring ivory linen shirt and charcoal trousers" loading="lazy" />
+            </div>
+            <div class="category-meta">
+              <h3>Men's Tailoring</h3>
+              <span>Linen shirts, blazers &amp; pleated trousers</span>
+            </div>
+          </button>
+
+          <button class="category-card" type="button" data-category-jump="women">
+            <div class="aspect-portrait media-frame">
+              <img src="assets/cat_women.jpg" alt="Women's contemporary collection featuring champagne pleated midi dress" loading="lazy" />
+            </div>
+            <div class="category-meta">
+              <h3>Women's Contemporary</h3>
+              <span>Pleated dresses, draped silks &amp; separates</span>
+            </div>
+          </button>
+
+          <button class="category-card" type="button" data-category-jump="ethnic">
+            <div class="aspect-portrait media-frame">
+              <img src="assets/cat_ethnic.jpg" alt="Festive and ethnic collection featuring embroidered Chanderi silk kurta set" loading="lazy" />
+            </div>
+            <div class="category-meta">
+              <h3>Festive &amp; Ethnic</h3>
+              <span>Chanderi kurtas, sarees &amp; Nehru jackets</span>
+            </div>
+          </button>
+
+          <button class="category-card" type="button" data-category-jump="essentials">
+            <div class="aspect-portrait media-frame">
+              <img src="assets/cat_essentials.jpg" alt="Everyday essentials featuring olive cotton overshirt over crisp tee" loading="lazy" />
+            </div>
+            <div class="category-meta">
+              <h3>Everyday Essentials</h3>
+              <span>Heavyweight cottons &amp; relaxed layers</span>
+            </div>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Interactive Product Collection -->
+    <section class="section section-tinted" id="collection" aria-labelledby="collectionTitle">
+      <div class="container">
+        <div class="section-head collection-head">
+          <div>
+            <p class="eyebrow">CURATED EDIT</p>
+            <h2 class="section-title" id="collectionTitle">Signature Collection</h2>
+          </div>
+
+          <div class="collection-controls">
+            <label class="sort-control" for="sortSelect">
+              <span>Sort</span>
+              <select id="sortSelect">
+                <option value="featured">Featured</option>
+                <option value="price-asc">Price: Low to High</option>
+                <option value="price-desc">Price: High to Low</option>
+                <option value="newest">New Arrivals</option>
+              </select>
+            </label>
+          </div>
+        </div>
+
+        <div class="filter-bar" role="tablist" aria-label="Filter collection by category">
+          <button class="filter-tab is-active" type="button" role="tab" aria-selected="true" data-filter="all">All Pieces</button>
+          <button class="filter-tab" type="button" role="tab" aria-selected="false" data-filter="men">Men</button>
+          <button class="filter-tab" type="button" role="tab" aria-selected="false" data-filter="women">Women</button>
+          <button class="filter-tab" type="button" role="tab" aria-selected="false" data-filter="ethnic">Ethnic &amp; Festive</button>
+          <button class="filter-tab" type="button" role="tab" aria-selected="false" data-filter="essentials">Essentials</button>
+          <button class="filter-tab" type="button" role="tab" aria-selected="false" data-filter="wishlist">Saved (<span id="wishlistTabCount">0</span>)</button>
+        </div>
+
+        <div class="active-query-bar" id="activeQueryBar" hidden>
+          <span id="activeQueryText"></span>
+          <button type="button" class="text-link-btn" id="resetFilterBtn">Clear</button>
+        </div>
+
+        <div class="product-grid" id="productGrid" aria-live="polite">
+          <!-- Populated by app.js -->
+        </div>
+      </div>
+    </section>
+
+    <!-- Brand Story Split Editorial -->
+    <section class="section" id="story" aria-labelledby="storyTitle">
+      <div class="container story-grid">
+        <div class="story-media media-frame">
+          <img src="assets/atelier_arch.jpg" alt="Warm sunlit sandstone courtyard arches reflecting Lucky Fashion's heritage palette" loading="lazy" />
+        </div>
+        <div class="story-copy">
+          <p class="eyebrow">THE PHILOSOPHY</p>
+          <h2 class="section-title" id="storyTitle">Dressed with ease, built to endure.</h2>
+          <p class="body-lead">At Lucky Fashion, every garment starts with the cloth in your hand—breathable pure linens, soft Chanderi weaves, and structured organic cottons selected for Indian seasons and unhurried elegance.</p>
+          <p class="body-text">Rather than chasing fleeting micro-trends, we curate a focused wardrobe of versatile pieces that move effortlessly from morning routines to evening gatherings—finished with complimentary in-store alterations so every fit feels unmistakably yours.</p>
+
+          <div class="stat-strip">
+            <div class="stat-item">
+              <span class="stat-num">Natural</span>
+              <span class="stat-label">Breathable linens, silk blends &amp; cottons</span>
+            </div>
+            <div class="stat-item">
+              <span class="stat-num">Complimentary</span>
+              <span class="stat-label">Hem &amp; fit alterations in store</span>
+            </div>
+            <div class="stat-item">
+              <span class="stat-num">7 Days</span>
+              <span class="stat-label">Hassle-free size exchange</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Editorial Lookbook Section -->
+    <section class="section section-tinted" id="lookbook" aria-labelledby="lookbookTitle">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">THE LOOKBOOK</p>
+            <h2 class="section-title" id="lookbookTitle">Styled for the Season</h2>
+          </div>
+          <p class="section-note">Pairings curated by our in-store stylists.</p>
+        </div>
+
+        <div class="lookbook-grid">
+          <article class="look-card look-card-wide">
+            <div class="look-media media-frame">
+              <img src="assets/hero_editorial.jpg" alt="Courtyard pairing featuring Oatmeal Tailored Blazer and Terracotta Cowl Silk Dress" loading="lazy" />
+            </div>
+            <div class="look-caption">
+              <div>
+                <p class="look-index">LOOK 01 &middot; DAY TO EVENING</p>
+                <h3>The Courtyard Edit</h3>
+                <p class="look-desc">Oatmeal Tailored Blazer paired alongside the Terracotta Cowl Silk Dress.</p>
+              </div>
+              <button class="btn btn-outline-dark" type="button" data-shop-look="1,5">Shop the Pairing</button>
+            </div>
+          </article>
+
+          <article class="look-card">
+            <div class="look-media media-frame aspect-portrait">
+              <img src="assets/prod_saree_detail.jpg" alt="Close-up drape of terracotta handloom organza saree with woven zari border" loading="lazy" />
+            </div>
+            <div class="look-caption">
+              <div>
+                <p class="look-index">LOOK 02 &middot; FESTIVE HERITAGE</p>
+                <h3>Handloom Grace</h3>
+                <p class="look-desc">Terracotta Organza Saree with subtle antique gold selvedge.</p>
+              </div>
+              <button class="text-arrow-link" type="button" data-quick-view="8">Shop Piece <span aria-hidden="true">&rarr;</span></button>
+            </div>
+          </article>
+
+          <article class="look-card">
+            <div class="look-media media-frame aspect-portrait">
+              <img src="assets/prod_overshirt_detail.jpg" alt="Olive moss cotton twill overshirt layered over crisp ivory tee" loading="lazy" />
+            </div>
+            <div class="look-caption">
+              <div>
+                <p class="look-index">LOOK 03 &middot; OFF-DUTY</p>
+                <h3>Quiet Structure</h3>
+                <p class="look-desc">Moss Heavyweight Overshirt styled over clean ivory basics.</p>
+              </div>
+              <button class="text-arrow-link" type="button" data-quick-view="10">Shop Piece <span aria-hidden="true">&rarr;</span></button>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Minimal Store Pillars (Hairline Editorial Grid) -->
+    <section class="section" aria-label="Lucky Fashion service pillars">
+      <div class="container">
+        <div class="pillars-grid">
+          <div class="pillar-item">
+            <span class="pillar-num">01</span>
+            <h3>Curated Weekly</h3>
+            <p>Small-batch drops across menswear, womenswear, and festive staples—so every visit feels considered and fresh.</p>
+          </div>
+          <div class="pillar-item">
+            <span class="pillar-num">02</span>
+            <h3>Tailored to You</h3>
+            <p>Complimentary sleeve, waist, and trouser adjustments handled carefully by our resident tailor.</p>
+          </div>
+          <div class="pillar-item">
+            <span class="pillar-num">03</span>
+            <h3>Honest Quality</h3>
+            <p>Color-fast dyes, reinforced seams, and tactile natural fabrics inspected piece by piece before hitting the rack.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Visit Boutique & Inquiry Form -->
+    <section class="section section-tinted" id="visit" aria-labelledby="visitTitle">
+      <div class="container visit-grid">
+        <div class="visit-info">
+          <p class="eyebrow">VISIT US</p>
+          <h2 class="section-title" id="visitTitle">Experience Lucky Fashion in person.</h2>
+          <p class="body-text">Step in to explore fabrics up close, try silhouettes with complimentary styling advice, or send us an inquiry about bulk festive orders, custom sizes, and new stock arrivals.</p>
+
+          <dl class="store-details">
+            <div>
+              <dt>Boutique Address</dt>
+              <dd>Main Market Road, Near City Square<br /><span class="detail-note">(Update with your exact shop address)</span></dd>
+            </div>
+            <div>
+              <dt>Opening Hours</dt>
+              <dd>Monday &ndash; Sunday<br />10:30 AM &ndash; 9:00 PM</dd>
+            </div>
+            <div>
+              <dt>Direct Contact</dt>
+              <dd>+91 98XXX XXXXX<br />hello@luckyfashion.store</dd>
+            </div>
+          </dl>
+        </div>
+
+        <form class="inquiry-form" id="inquiryForm" novalidate>
+          <h3 class="form-title">Private Styling &amp; Inquiry</h3>
+          <p class="form-subtitle">Looking for a specific size, wedding outfit, or gift? Write to us.</p>
+
+          <div class="form-row">
+            <label for="inqName">Full Name</label>
+            <input type="text" id="inqName" name="name" placeholder="Your name" required />
+          </div>
+
+          <div class="form-row-split">
+            <div class="form-row">
+              <label for="inqPhone">Phone / WhatsApp</label>
+              <input type="tel" id="inqPhone" name="phone" placeholder="+91 98XXX XXXXX" required />
+            </div>
+            <div class="form-row">
+              <label for="inqInterest">Interested In</label>
+              <select id="inqInterest" name="interest">
+                <option value="Menswear">Men's Tailoring</option>
+                <option value="Womenswear">Women's Contemporary</option>
+                <option value="Ethnic">Festive &amp; Ethnic</option>
+                <option value="Essentials">Everyday Essentials</option>
+                <option value="Bulk">Bulk / Wedding Order</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-row">
+            <label for="inqMessage">Message</label>
+            <textarea id="inqMessage" name="message" rows="3" placeholder="Tell us about the occasion, preferred colors, or sizing..." required></textarea>
+          </div>
+
+          <button type="submit" class="btn btn-dark btn-full">Send Inquiry</button>
+          <p class="form-feedback" id="inquiryFeedback" role="status" aria-live="polite" hidden></p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <!-- Minimal Editorial Footer -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-top">
+        <div class="footer-brand">
+          <span class="brand-main">LUCKY FASHION</span>
+          <p>Contemporary clothing, thoughtful tailoring, and timeless Indian craft designed to be worn season after season.</p>
+          <form class="newsletter-form" id="newsletterForm" novalidate>
+            <label for="newsletterEmail" class="sr-only">Email address</label>
+            <input type="email" id="newsletterEmail" placeholder="Join the journal (your email)" required />
+            <button type="submit" aria-label="Subscribe to newsletter">Subscribe</button>
+          </form>
+          <p class="newsletter-note" id="newsletterFeedback" hidden></p>
+        </div>
+
+        <div class="footer-col">
+          <h4>Shop</h4>
+          <a href="#collection" data-nav-filter="all">New Arrivals</a>
+          <a href="#collection" data-nav-filter="men">Men's Tailoring</a>
+          <a href="#collection" data-nav-filter="women">Women's Contemporary</a>
+          <a href="#collection" data-nav-filter="ethnic">Festive &amp; Ethnic</a>
+          <a href="#collection" data-nav-filter="essentials">Essentials</a>
+        </div>
+
+        <div class="footer-col">
+          <h4>Boutique</h4>
+          <a href="#story">Our Philosophy</a>
+          <a href="#lookbook">Seasonal Lookbook</a>
+          <a href="#visit">Visit the Store</a>
+          <a href="#visit">Private Styling</a>
+        </div>
+
+        <div class="footer-col">
+          <h4>Client Care</h4>
+          <a href="#visit">Size &amp; Fit Guide</a>
+          <a href="#visit">Complimentary Alterations</a>
+          <a href="#visit">7-Day Exchange Policy</a>
+          <a href="#visit">Fabric Care Notes</a>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p>&copy; 2026 Lucky Fashion. All rights reserved.</p>
+        <p>Crafted with warmth &amp; quiet precision.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Product Quick-View Modal -->
+  <div class="modal-backdrop" id="quickViewBackdrop" hidden></div>
+  <div class="modal" id="quickViewModal" role="dialog" aria-modal="true" aria-labelledby="qvTitle" hidden>
+    <button class="modal-close" id="qvCloseBtn" aria-label="Close product preview">&times;</button>
+    <div class="qv-layout" id="qvContent">
+      <!-- Populated dynamically -->
+    </div>
+  </div>
+
+  <!-- Slide-Over Shopping Bag Drawer -->
+  <div class="drawer-backdrop" id="bagBackdrop" hidden></div>
+  <aside class="bag-drawer" id="bagDrawer" role="dialog" aria-modal="true" aria-labelledby="bagTitle" hidden>
+    <div class="drawer-header">
+      <h2 id="bagTitle">Shopping Bag <span id="bagHeaderCount">(0)</span></h2>
+      <button class="icon-btn" id="bagCloseBtn" aria-label="Close shopping bag">&times;</button>
+    </div>
+
+    <div class="shipping-meter" id="shippingMeter">
+      <p id="shippingMeterText">Add ₹2,999 for free express delivery</p>
+      <div class="shipping-track"><div class="shipping-fill" id="shippingFill"></div></div>
+    </div>
+
+    <div class="bag-items" id="bagItems">
+      <!-- Populated dynamically -->
+    </div>
+
+    <div class="bag-footer" id="bagFooter">
+      <div class="bag-summary-row">
+        <span>Estimated Subtotal</span>
+        <strong id="bagSubtotal">₹0</strong>
+      </div>
+      <p class="bag-note">Complimentary gift wrap &amp; alterations included. Taxes calculated at checkout.</p>
+      <button type="button" class="btn btn-dark btn-full" id="checkoutBtn">Reserve &amp; Send Order Note</button>
+      <div class="checkout-confirm" id="checkoutConfirm" hidden></div>
+    </div>
+  </aside>
+
+  <!-- Minimal Toast Feedback -->
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
